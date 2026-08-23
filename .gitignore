@@ -1,0 +1,10 @@
+.vscode
+.pycharm
+__pycache__
+.idea
+.ipynb_checkpoints
+node_modules
+nul
+mobile-app/android/app/build
+mobile-app/android/.gradle
+mobile-app/android/local.properties

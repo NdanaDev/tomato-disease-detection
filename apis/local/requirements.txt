@@ -1,0 +1,6 @@
+fastapi
+Pillow
+numpy
+uvicorn
+python-multipart
+keras
