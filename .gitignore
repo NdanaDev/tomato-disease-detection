@@ -1,10 +1,95 @@
+# IDE
 .vscode
 .pycharm
-__pycache__
 .idea
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
 .ipynb_checkpoints
-node_modules
-nul
-mobile-app/android/app/build
-mobile-app/android/.gradle
+*.ipynb_checkpoints
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# React Native
+mobile-app/android/app/build/
+mobile-app/android/.gradle/
 mobile-app/android/local.properties
+mobile-app/android/.idea/
+mobile-app/android/.DS_Store
+mobile-app/android/*.iml
+mobile-app/android/app/app.iml
+mobile-app/android/app/build.gradle
+mobile-app/ios/Pods/
+mobile-app/ios/build/
+mobile-app/ios/*.xcworkspace
+mobile-app/ios/*.xcuserstate
+mobile-app/ios/.DS_Store
+mobile-app/ios/.xcode.env.local
+mobile-app/.expo/
+mobile-app/.expo-shared/
+mobile-app/dist/
+mobile-app/.env.local
+mobile-app/.env.development.local
+mobile-app/.env.test.local
+mobile-app/.env.production.local
+
+# TensorFlow/ML
+models/*.h5
+models/*.pb
+*.h5
+*.pb
+*.keras
+*.pkl
+*.pickle
+*.joblib
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# Build artifacts
+*.apk
+*.aab
+*.ipa
+*.dSYM.zip
+*.dSYM
