@@ -52,7 +52,6 @@ mobile-app/android/.idea/
 mobile-app/android/.DS_Store
 mobile-app/android/*.iml
 mobile-app/android/app/app.iml
-mobile-app/android/app/build.gradle
 mobile-app/ios/Pods/
 mobile-app/ios/build/
 mobile-app/ios/*.xcworkspace
@@ -93,3 +92,6 @@ nul
 *.ipa
 *.dSYM.zip
 *.dSYM
+
+# Accidental full-repo zip extraction (duplicate of the project root)
+/tomato-disease-detection-main/
