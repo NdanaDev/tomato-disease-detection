@@ -19,16 +19,24 @@ import Config from 'react-native-config';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 import {Colors} from 'react-native/Libraries/NewAppScreen';
 import PermissionsService, {isIOS} from './Permissions';
+import bgImage from './images/bg.png';
+import cleanImage from './images/clean.png';
+import cameraImage from './images/camera.png';
+import galleryImage from './images/gallery.png';
 
 axios.interceptors.request.use(
-  async config => {
-    let request = config;
-    request.headers = {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    };
-    request.url = configureUrl(config.url);
-    return request;
+  config => {
+    config.headers = config.headers || {};
+    config.headers.Accept = 'application/json';
+    // Do not force application/json on multipart FormData uploads: the
+    // prediction endpoint expects a multipart body with an image file.
+    // Manually setting Content-Type suppresses the boundary header and the
+    // server (FastAPI UploadFile) can no longer parse the request.
+    if (!(config.data instanceof FormData)) {
+      config.headers['Content-Type'] = 'application/json';
+    }
+    config.url = configureUrl(config.url);
+    return config;
   },
   error => error,
 );
@@ -172,13 +180,13 @@ const App = () => {
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
       <ImageBackground
         blurRadius={10}
-        source={{uri: 'bg'}}
+        source={bgImage}
         style={{height: height, width: width}}
       />
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.title}>{'Tomato Disease \nDetection App'}</Text>
         <TouchableOpacity onPress={clearOutput} style={styles.clearStyle}>
-          <Image source={{uri: 'clean'}} style={styles.clearImage} />
+          <Image source={cleanImage} style={styles.clearImage} />
         </TouchableOpacity>
         {(image?.length && (
           <Image source={{uri: image}} style={styles.imageStyle} />
@@ -256,13 +264,13 @@ const App = () => {
           activeOpacity={0.9}
           onPress={() => manageCamera('Camera')}
           style={styles.btnStyle}>
-          <Image source={{uri: 'camera'}} style={styles.imageIcon} />
+          <Image source={cameraImage} style={styles.imageIcon} />
         </TouchableOpacity>
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => manageCamera('Photo')}
           style={styles.btnStyle}>
-          <Image source={{uri: 'gallery'}} style={styles.imageIcon} />
+          <Image source={galleryImage} style={styles.imageIcon} />
         </TouchableOpacity>
       </View>
     </View>
