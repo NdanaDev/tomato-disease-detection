@@ -198,29 +198,44 @@ export const ImageUpload = () => {
   const [data, setData] = useState();
   const [image, setImage] = useState(false);
   const [isLoading, setIsloading] = useState(false);
+  const [error, setError] = useState(null);
   let confidence = 0;
 
   const sendFile = async () => {
-    if (image) {
-      let formData = new FormData();
-      formData.append("file", selectedFile);
-      let res = await axios({
+    if (!image) {
+      return;
+    }
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+    try {
+      const res = await axios({
         method: "post",
         url: process.env.REACT_APP_API_URL,
         data: formData,
       });
-      if (res.status === 200) {
+      if (res && res.status === 200) {
         setData(res.data);
+        setError(null);
+      } else {
+        setError("Something went wrong. Please try again.");
       }
+    } catch (err) {
+      console.error("Prediction request failed:", err);
+      setError("Failed to reach the prediction service. Is the API running?");
+    } finally {
       setIsloading(false);
     }
   }
 
   const clearData = () => {
+    if (preview) {
+      URL.revokeObjectURL(preview);
+    }
     setData(null);
     setImage(false);
     setSelectedFile(null);
     setPreview(null);
+    setError(null);
   };
 
   useEffect(() => {
@@ -230,6 +245,7 @@ export const ImageUpload = () => {
     }
     const objectUrl = URL.createObjectURL(selectedFile);
     setPreview(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
   }, [selectedFile]);
 
   useEffect(() => {
@@ -319,6 +335,14 @@ export const ImageUpload = () => {
                 <Typography className={classes.title} variant="h6" noWrap>
                   Processing
                 </Typography>
+              </CardContent>}
+              {error && !isLoading && <CardContent className={classes.detail}>
+                <Typography className={classes.title} variant="body1" style={{ color: '#d32f2f', textAlign: 'center' }}>
+                  {error}
+                </Typography>
+                <ColorButton variant="contained" className={classes.clearButton} color="primary" component="span" size="large" onClick={clearData} startIcon={<Clear fontSize="large" />}>
+                  Try again
+                </ColorButton>
               </CardContent>}
             </Card>
           </Grid>
